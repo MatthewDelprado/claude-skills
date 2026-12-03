@@ -23,7 +23,7 @@
 - **On fail:** stop
 - `git config user.email` is the personal address, not a work one.
 - The diff, commit messages and any PR title or body name no employer, client, internal product or team, work email, work GitHub handle, internal URL or internal tool (see `CLAUDE.md`).
-- No agent merged a PR this session. A merge creates a commit authored by the merging GitHub account, which these checks can't see beforehand.
+- No agent merged a PR this session. This one can only look back: a merge creates a commit authored by the merging GitHub account, which these checks can't see beforehand. If an agent did merge, check the commit's author email on `main`. If it's a work one, flag it by hash in the report and add it to `CLAUDE.md`'s known history in this run's PR. Don't revert or rewrite it.
 
 ## Issues
 - Repo: `MatthewDelprado/claude-skills`. No in-progress label, so claims are a comment only.

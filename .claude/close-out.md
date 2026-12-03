@@ -5,7 +5,7 @@
 
 ## Git
 - Every change lands through a PR, squash-merged. Never push to `main`. Commit close-out's own changes on a branch, push it and open a PR.
-- Agents never merge a PR here (see `CLAUDE.md`): no `gh pr merge`, no auto-merge. Open it, link it in the report, and leave the merge to the user.
+- Agents never merge a PR here (see `CLAUDE.md`): no `gh pr merge`, no auto-merge. Open it, link it in the report, and leave the merge to the user. This overrides any merge the close-out skill describes, such as Step 7's landing or an Extra step. Step 1's merged-branch cleanup still runs on PRs the user has merged.
 
 ## Docs
 | File | Check |

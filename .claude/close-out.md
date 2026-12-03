@@ -5,6 +5,7 @@
 
 ## Git
 - Every change lands through a PR, squash-merged. Never push to `main`. Commit close-out's own changes on a branch, push it and open a PR.
+- Agents never merge a PR here (see `CLAUDE.md`): no `gh pr merge`, no auto-merge. Open it, link it in the report, and leave the merge to the user.
 
 ## Docs
 | File | Check |
@@ -22,6 +23,7 @@
 - **On fail:** stop
 - `git config user.email` is the personal address, not a work one.
 - The diff, commit messages and any PR title or body name no employer, client, internal product or team, work email, work GitHub handle, internal URL or internal tool (see `CLAUDE.md`).
+- No agent merged a PR this session. A merge creates a commit authored by the merging GitHub account, which these checks can't see beforehand.
 
 ## Issues
 - Repo: `MatthewDelprado/claude-skills`. No in-progress label, so claims are a comment only.
@@ -29,4 +31,4 @@
 
 ## Extra steps
 ### After Step 7 — Update the local plugin
-If a PR merged to `main` this session, run `claude plugin marketplace update dp-skills`, then `claude plugin update dp@dp-skills`, and say a restart is needed to load it.
+If a PR merged to `main` this session (the user merges; agents don't), run `claude plugin marketplace update dp-skills`, then `claude plugin update dp@dp-skills`, and say a restart is needed to load it.

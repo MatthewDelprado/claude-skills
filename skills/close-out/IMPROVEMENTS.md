@@ -20,3 +20,12 @@ Proposals from Step 6 runs. Each `## ` heading is one theme; add new evidence to
 
 - If the run is in a worktree on a branch that isn't the repo's working branch (or the session was started by another session), say so before the first question. Recommend running setup from the main or orchestrator session instead, or carrying on with a note that the config only reaches other sessions once this branch merges.
 - If setup goes ahead there, the closing report names the branch holding the config and tells the orchestrator (or parent session) to merge it, so no second setup runs in the meantime.
+
+## Setup interview runs even when the session changed nothing in the repo
+
+**Seen:** 2026-11-17, in a work repo that is archived and read-only. The session's only output was a page published to a hosting service, outside any repo, and its worktree branch had no commits and a clean tree. The repo had no `.claude/close-out.md`, so a strict reading of "Find the config" sends the run into the full setup interview: up to 8 questions, then a config committed to a repo nobody works in any more. The run skipped setup by judgement and went straight to the report, but nothing in the skill allowed that.
+
+**Proposal:** add to "Find the config", before the "Not found" bullet:
+
+- If there is no config, and this session made no commits and left no changes in the repo (`git status` clean, no commits on the branch since it started), don't run setup. Run the steps on their defaults, skip Step 1's commit and push, and say in one line that setup was skipped because there was nothing to land. Offer `close-out setup` for a later session that does change the repo.
+- Name where the session's work does live (a published page, another repo, a local file outside the repo), so the report is still a receipt.

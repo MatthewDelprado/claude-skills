@@ -27,11 +27,10 @@ Proposals from Step 6 runs. Each `## ` heading is one theme; add new evidence to
 
 **Proposal:** add to Step 6, after "Route each finding", and apply it to any extra step that proposes rules:
 
-> **Council before proposing.** Before putting a proposed change to the user (a Step 6 proposal, a config diff, a new rule for `CLAUDE.md` or a skill), run three subagents in parallel. Give each the exact wording, the evidence and the files to read, but not your own verdict:
-> - **For:** the strongest honest case for it.
-> - **Sceptic:** is it needed? Does a test, a failure message or an existing rule already cover it? Is the problem a one-off?
-> - **Placement:** who actually trips on it, and is this the right file, trigger and wording?
+> **Council before proposing.** If this run has a proposed change to put to the user (a Step 6 proposal, a config diff, a new rule for `CLAUDE.md` or a skill), run the `council` skill on it before asking. Give it the exact wording, the evidence and the files to read, but not your own verdict, with `POSITIONS="add it as worded, add it reworded or somewhere else, don't add it"`. Brief the "don't add" advocate to check whether a test, a failure message or an existing rule already covers it, or whether it was a one-off, and the "reworded or elsewhere" advocate to check who actually trips on it and whether this is the right file, trigger and wording. Show council's verdict and what would flip it, then ask.
 >
-> Each replies in under 150 words with a verdict (add as is / reworded / elsewhere / don't add). Show the verdicts in a short table, say which argument decides it and why, and recommend. Then ask.
+> If `council` isn't installed, run the same three positions as parallel subagents yourself, each replying in under 150 words, and show their verdicts in a short table with a recommendation.
 
-Skip the council for a pure fact fix (a stale path or name), where there is nothing to weigh.
+Skip the council when the run proposes nothing, and for a pure fact fix (a stale path or name), where there is nothing to weigh. Council's own "is this actually a hard decision?" check also skips it when one answer is obvious.
+
+*(Updated 2026-12-09: the `council` skill landed after this proposal was first written, so the proposal now calls it instead of describing its own three reviewers.)*

@@ -34,8 +34,8 @@ Fill `template.html`'s `FINDINGS`, `ASKS` and header fields. Keep its structure;
 - **Off.** One card per finding: rule chips, a short title, the visible fact, what it costs, the fix, where it lives in code, and a before/after pair. Clicking either picture opens a modal with a drag-to-compare slider. Three buttons: **Fix it**, **Not now**, **It's on purpose**.
 - **Ask.** One card per question: why it's a question, two or three rendered options to pick, a "View larger" modal per option, and a free-text note.
 - **Try.** All the Off fixes together, as an inline drag-to-compare against the before.
-- **Working.** One specific strength, with a crop that shows it. List its rule IDs in `WORKING_RULES`.
-- **Principles applied.** A card for each rule the review used, with the principle in one line and links to the Off, Ask and Working items that rest on it, then one line naming the rules walked with nothing to flag. It's built from the template's `RULES` list: add the repo's `.claude/squint.md` rules to it.
+- **Working.** One specific strength, with a crop that shows it. List its rule IDs in `WORKING_RULES` (empty by default).
+- **Principles applied.** A card for each rule the review used, with the principle in one line and links to the Off, Ask and Working items that rest on it, then one line naming the rules walked with nothing to flag. It's built from the template's `RULES` list, which mirrors `rules.md`: add any Learned rules and the repo's `.claude/squint.md` rules to it. A rule ID used on the page but missing from `RULES` still gets a card, but without its one-line principle.
 - **Footer.** How it was made (what was injected, what was computed) and how to answer.
 
 Interactive detail opens in modals over the page (`<dialog>`), so the page stays readable as a sheet.

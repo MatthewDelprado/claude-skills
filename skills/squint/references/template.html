@@ -301,7 +301,7 @@ const FINDINGS = [
     shots: [['f1-before', 'f1-after', 1600, 1000]], wide: true },
 ];
 /* Ask: at most three. Each option is rendered for real; an option without img is text-only. tall: true for phone shots. */
-const RULES = [  // id, name, the principle in one line. From references/rules.md plus the repo’s .claude/squint.md.
+const RULES = [  // id, name, the principle in one line. Mirrors references/rules.md: add its Learned rules and the repo’s .claude/squint.md rules. A used ID missing here still gets a card, named from its chip.
   ['S1', 'One job', 'Name the screen’s job and main action in seconds; everything else serves it.'],
   ['S2', 'Squint order', 'Blur your eyes: the loudest thing should be the most important thing.'],
   ['S3', 'Type', 'One style per text role, few sizes, comfortable line length.'],
@@ -323,7 +323,7 @@ const RULES = [  // id, name, the principle in one line. From references/rules.m
   ['S19', 'Generated-UI tells', 'Nothing over-emphasised, no nested cards, no decorative glows or emoji icons.'],
   ['S20', 'Motion', 'Each animation explains a change, and it all still works with reduced motion.'],
 ];
-const WORKING_RULES = ['S16'];  // {{rule IDs the Working note rests on}}
+const WORKING_RULES = [];  // {{rule IDs the Working note rests on, e.g. 'S16'}}
 
 const ASKS = [
   { id: 'a1', rule: 'S2 Squint order', extra: '', q: '{{The question}}',
@@ -458,16 +458,20 @@ $('#btn-squint').addEventListener('click', (e) => {
 $('#n-off').textContent = FINDINGS.length; $('#n-ask').textContent = ASKS.length;
 /* ---------- principles ---------- */
 function renderPrinciples() {
-  const used = {};   // 'S5' -> [[label, href]]
-  const add = (chip, label, href) => { if (!chip) return; const id = chip.split(' ')[0]; (used[id] ||= []).push([label, href]); };
+  const used = {}, names = {};   // 'S5' -> [[label, href]], 'S5' -> 'Alignment'
+  const add = (chip, label, href) => {
+    if (!chip) return; const [id, ...rest] = chip.split(' ');
+    (used[id] ||= []).push([label, href]); if (rest.length && !names[id]) names[id] = rest.join(' ');
+  };
   FINDINGS.forEach((f, i) => { add(f.rule, 'Off ' + (i + 1), '#' + f.id); add(f.extra, 'Off ' + (i + 1), '#' + f.id); });
   ASKS.forEach((a, i) => { add(a.rule, 'Ask ' + (i + 1), '#' + a.id); add(a.extra, 'Ask ' + (i + 1), '#' + a.id); });
   WORKING_RULES.forEach((id) => add(id, 'Working', '#work-h'));
-  const grid = $('#rule-grid'), rest = [];
-  for (const [id, name, line] of RULES) {
+  const grid = $('#rule-grid'), rest = [], known = new Set(RULES.map(([id]) => id));
+  const extra = Object.keys(used).filter((id) => !known.has(id)).map((id) => [id, names[id] || '', '']);
+  for (const [id, name, line] of [...RULES, ...extra]) {
     if (!used[id]) { rest.push(id + ' ' + name); continue; }
     const card = el('div', { class: 'rule-card' });
-    card.innerHTML = `<div><span class="chip">${id} ${name}</span></div><p>${line}</p><div class="used">${used[id].map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`;
+    card.innerHTML = `<div><span class="chip">${[id, name].filter(Boolean).join(' ')}</span></div>${line ? `<p>${line}</p>` : ''}<div class="used">${used[id].map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`;
     grid.append(card);
   }
   $('#also').textContent = rest.length ? 'Also walked, nothing worth flagging: ' + rest.join(', ') + '.' : '';

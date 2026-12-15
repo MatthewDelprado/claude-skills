@@ -20,3 +20,16 @@ Proposals from Step 6 runs. Each `## ` heading is one theme; add new evidence to
 
 - If the run is in a worktree on a branch that isn't the repo's working branch (or the session was started by another session), say so before the first question. Recommend running setup from the main or orchestrator session instead, or carrying on with a note that the config only reaches other sessions once this branch merges.
 - If setup goes ahead there, the closing report names the branch holding the config and tells the orchestrator (or parent session) to merge it, so no second setup runs in the meantime.
+
+## Tickets in other trackers aren't checked for a stale last comment
+
+**Seen:** 2026-12-15, in a work repo. The session's work was tracked in Jira, not GitHub issues. Partway through, it posted a "merged, follow-ups still open" comment on the parent ticket. Later it closed one of those follow-ups and fixed a release problem, but the parent ticket's last comment still said the follow-up was open. Step 5 only looks at GitHub issues, so close-out didn't catch it. The user had to ask "and the Jira issue is updated?", and only then was a wrap-up comment posted.
+
+**Proposal:** widen Step 5's comment-currency gate to any tracker the session wrote to:
+
+- List every ticket the session commented on, transitioned, or named in a commit or PR, from any tracker the session can reach (Jira, Linear and the like), not only GitHub issues.
+- For each, read the last comment and its date. If anything since (a merge, a deploy, a follow-up closed, a cause corrected) changes what a reader needs to know, post a short wrap-up comment. If not, leave it.
+- Check parent and child tickets as a pair: closing a child often makes the parent's last comment stale.
+- If the tracker isn't reachable from the session, list the tickets and the wrap-up text in the closing report for the user to post.
+
+Not put through a council: it extends an existing gate to a new tracker, rather than adding a new step.

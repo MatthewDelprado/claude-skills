@@ -106,3 +106,5 @@ A repo's `.claude/squint.md` can add rules, switch rules off for that repo, or g
 ## Learned
 
 Rules from the user's own calls land here, with the next unused ID and the issue they came from.
+
+When a rule is added or its one-line principle changes, update the `RULES` list in `template.html` to match.

@@ -35,7 +35,7 @@ Works in any repo. Optional companions, used only if installed: `rename-session`
 
 ## 0. Retitle the session — first act
 
-If the `rename-session` skill is installed, run it (auto) before building the queue. Work is resuming, so this drops any `Needs you:` / wake-date prefix and sets the mode to what's being finished. Silent; no report line. Skip if it isn't installed.
+If the `rename-session` skill is installed, run it (auto) before building the queue. Work is resuming, so this drops any `Needs you:`, `Done` or wake-date prefix and sets the mode to what's being finished. Silent; no report line. Skip if it isn't installed.
 
 ## 1. Build the queue — don't ask for it
 

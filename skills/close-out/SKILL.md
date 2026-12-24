@@ -17,7 +17,7 @@ Run shell commands one at a time, each a single static command: no `$(...)` or b
 
 For `gh`, always pass `--repo <owner>/<repo>` as a literal, taken from the config's `## Issues`; failing that, run `gh repo view --json nameWithOwner` once on its own and reuse it. Snippets below are shapes with `<placeholders>` to fill in.
 
-**Session title.** If the `rename-session` skill is installed, call it first (`STATE=closing`, before the summary) and last, once everything has landed (`STATE=done`, `STATE=parked WHEN=<date>` or `STATE=waiting NEED=<what>`). Skip silently if absent.
+**Session title.** If the `rename-session` skill is installed, call it first (`STATE=closing`, before the summary) and again as the last act before the closing report (Step 7, "Final title"). Skip silently if absent.
 
 ## Find the config
 
@@ -191,6 +191,15 @@ Steps 2–6 edit things after Step 1's commit (doc fixes, config, the run log). 
 1. Run config `## Run log` command, if any.
 2. Commit exactly the paths steps 2–6 and the run log touched (Step 1 pathspec rule); push per policy.
 3. `git status` should show none of *your* paths; other sessions' changes aren't yours.
+
+**Final title.** If `rename-session` is installed, call it once everything has landed and any Extra steps have run, right before writing the closing report. The report ends the turn, so a rename left for after it never happens. Pick one:
+
+- `STATE=done`: nothing left.
+- `STATE=done NOTE=<2–4 words>`: this session is finished, but the user has a small step left ("PRs need merge").
+- `STATE=parked WHEN=<date>`: parked.
+- `STATE=waiting NEED=<what>`: only when close-out itself can't finish until the user acts, such as a **stop** gate they need to resolve.
+
+Don't write the report while the title still says `Closing out`. Give the new title in one line of the report (`Session renamed: <title>`), or say that the rename failed or was declined.
 
 **Closing report.** Default: a short scannable summary of what was committed (real hashes), issues opened or closed (real numbers), anything needing the user's call, and what was deliberately left uncommitted. Use config `## Closing message`'s format if it gives one. If a write was denied or failed, say what landed and what didn't; never report success you didn't confirm.
 

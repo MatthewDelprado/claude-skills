@@ -8,10 +8,13 @@ This covers everything that lands in the repo or its history: skill files, the R
 
 Workplace-specific behaviour belongs in that workplace's own repo, as a config override (`.claude/close-out.md`, `.claude/session-title.md`), never here.
 
-## Agents don't merge PRs here
+## PRs are opened and merged from the personal account
 
-Open the PR and stop. Don't run `gh pr merge`, enable auto-merge, or merge any other way, even when asked to "merge it": say that the user merges, and link the PR. GitHub makes the merging account the author of a squash commit, and a work machine's `gh` is logged in as a work account, so an agent merge puts a work identity on `main` however carefully the branch's own commits were made. The user merges in the browser signed in as the personal account, or from a personal machine.
+GitHub makes the account that **opened** a PR the author of its squash commit, whoever merges it and however carefully the branch's own commits were made. A work machine's `gh` is logged in as a work account, so a PR opened there puts a work identity on `main` when it merges.
+
+- **Opening:** open a PR only when `gh api user --jq .login` is `MatthewDelprado`, the personal account that owns this repo. Otherwise push the branch and stop: give the user the compare link (`https://github.com/MatthewDelprado/claude-skills/compare/<branch>?expand=1`) to open it in the browser, signed in as the personal account. If a PR here was already opened by another account, don't merge it: close it and reopen it on the same branch from the personal account.
+- **Merging:** agents don't merge. Don't run `gh pr merge`, enable auto-merge, or merge any other way, even when asked to "merge it": say that the user merges, and link the PR. This keeps the work account off the PR's "merged by" line too.
 
 ## Known history
 
-A few early commits predate the no-workplace-specifics rule and carry a work author identity. They were left in place on purpose: rewriting `main` would break every clone and the installed plugin. Two later squash merges, `a85762a` (#31) and `0fd1d91` (#33), also carry one: an agent merged them with `gh` from a work machine, which is why agents no longer merge here. They were left in place for the same reason. Reviewers should not flag the commits already on `main` as of this note; any new commit with a work identity must still be flagged. New commits must not repeat it: on a work machine, check `git config user.email` before committing here.
+A few early commits predate the no-workplace-specifics rule and carry a work author identity. They were left in place on purpose: rewriting `main` would break every clone and the installed plugin. Three later squash merges, `a85762a` (#31), `0fd1d91` (#33) and `afbe607` (#35), also carry one, because a work account opened those PRs. #35 was merged by the personal account and still got the work identity, which showed that the opener, not the merger, sets the author. They were left in place for the same reason. Reviewers should not flag the commits already on `main` as of this note; any new commit with a work identity must still be flagged. New commits must not repeat it: on a work machine, check `git config user.email` before committing here.
